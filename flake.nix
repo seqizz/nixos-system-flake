@@ -47,6 +47,10 @@
       url = "git+https://git.gurkan.in/gurkan/llm-custody.git";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    mcpctl = {
+      url = "git+ssh://gitea@git.gurkan.in/gurkan/mcpctl.git";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     pi-nix = {
       url = "github:lukasl-dev/pi.nix";
       inputs.nixpkgs.follows = "nixpkgs";

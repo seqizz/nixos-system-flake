@@ -2,6 +2,7 @@
   config,
   pkgs,
   lib,
+  inputs,
   ...
 }:
 let
@@ -14,10 +15,13 @@ in
   imports = [
     ./laptop/vpnconfig.nix
     ./laptop/wgconfig-inno.nix
+    inputs.mcpctl.nixosModules.default
   ];
 
   # local.profiles.work.enable is declared in ../profiles.nix
   config = lib.mkIf cfg.enable {
+    services.mcpctl.enable = true;
+
     security.pki.certificates = [
       secrets.innoRootCA
       secrets.innoRootCAECC

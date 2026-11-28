@@ -305,20 +305,23 @@ def cmd_up(cfg, args):
     say('building the system and setting it as boot default')
     # path:// copies the working tree as is, so the gitignored secrets.nix is
     # part of the evaluation.
-    run(
-        as_root(
-            [
-                'nixos-rebuild',
-                'boot',
-                '--flake',
-                f'path://{flake_path}#{cfg["hostname"]}',
-                '--verbose',
-                '--option',
-                'eval-cache',
-                'false',
-            ]
-        )
-    )
+    rebuild = [
+        'nixos-rebuild',
+        'boot',
+        '--flake',
+        f'path://{flake_path}#{cfg["hostname"]}',
+        '--verbose',
+        '--option',
+        'eval-cache',
+        'false',
+    ]
+    # Evaluation and build run as the calling user, and --sudo elevates only
+    # the activation. Evaluation fetches any flake input that is not in the
+    # store yet, and a private git input is reachable with the user's SSH
+    # key and agent, which root does not have.
+    if os.geteuid() != 0:
+        rebuild.append('--sudo')
+    run(rebuild)
 
     # nixos-rebuild knows only the parent system, so the profile that is live
     # has to be picked from the new generation here to stay in it.
