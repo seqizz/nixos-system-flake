@@ -293,12 +293,35 @@ def print_private_hints():
     print('/etc; restart browsers if you want them to forget the CAs too.')
 
 
+def update_inputs(flake_path):
+    """Update the flake inputs, keeping the locked revision of unreachable ones.
+
+    A bulk update fails as a whole when a single input cannot be fetched, for
+    example a private repository on a machine without the SSH key. The inputs
+    are then updated one by one, so the reachable ones still move forward.
+    """
+    update = ['nix', 'flake', 'update', '--flake', flake_path]
+    if run(update, check=False) == 0:
+        return
+
+    lock = json.loads((Path(flake_path) / 'flake.lock').read_text())
+    names = sorted(lock['nodes'][lock['root']].get('inputs', {}))
+    warn('bulk update failed, updating the inputs one by one')
+    skipped = [
+        name for name in names if run([*update, name], check=False) != 0
+    ]
+    if len(skipped) == len(names):
+        die('no flake input could be updated')
+    if skipped:
+        warn(f'kept the locked revision of: {", ".join(skipped)}')
+
+
 def cmd_up(cfg, args):
     flake_path = cfg['flake_path']
 
     if not args.no_update:
         say('updating flake inputs')
-        run(['nix', 'flake', 'update', '--flake', flake_path])
+        update_inputs(flake_path)
 
     before = live_profile()
 
