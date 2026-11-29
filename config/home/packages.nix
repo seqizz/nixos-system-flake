@@ -106,6 +106,7 @@ in
     ddcutil # tool to change external screen brightness
     ffmpeg
     flameshot
+    font-manager
     geany
     git-filter-repo # Amazing tool to rewrite history 😈
     gitstatus
