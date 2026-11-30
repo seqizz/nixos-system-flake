@@ -57,10 +57,6 @@ in
         guiAddress = mkIf cfg.enablePublicGui "0.0.0.0:${cfg.guiPort}";
         settings = {
           devices = {
-            rocksteady = {
-              name = "rocksteady";
-              id = secrets.syncthingIDrocksteady;
-            };
             shredder = {
               name = "shredder";
               id = secrets.syncthingIDshredder;
@@ -93,7 +89,6 @@ in
               devices = [
                 "nixosis"
                 "oneplusNord"
-                "rocksteady"
                 "shredder"
                 "bebop"
                 "splinter"

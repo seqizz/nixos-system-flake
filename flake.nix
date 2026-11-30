@@ -253,16 +253,6 @@
           ]
           ++ flakeModules.nixos-modules;
         };
-        rocksteady = nixpkgs.lib.nixosSystem {
-          specialArgs = { inherit inputs outputs; };
-          modules = [
-            simple-nixos-mailserver.nixosModules.mailserver
-            nix-index-database.nixosModules.nix-index
-            ./config/nixos/base.nix
-            ./machines/rocksteady.nix
-          ]
-          ++ flakeModules.nixos-modules;
-        };
         shredder = nixpkgs.lib.nixosSystem {
           specialArgs = { inherit inputs outputs; };
           modules = [

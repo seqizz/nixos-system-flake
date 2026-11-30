@@ -599,11 +599,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795345257,
-        "narHash": "sha256-p1dA8lUFQTLJfDI2gaTZQ+CcMKw3nxvyHNbwpVMy2rY=",
+        "lastModified": 1795952626,
+        "narHash": "sha256-OWdmQ/qRxmV4mm77AD/uJapJo11rqtjVoB0IZKKG21U=",
         "owner": "nix-community",
         "repo": "nix-index-database",
-        "rev": "905f3e6f1e78165e79457c0bbe7ec4b885a5fce1",
+        "rev": "c0407c1190fdae51c48d00ee363f04966700007d",
         "type": "github"
       },
       "original": {
@@ -660,11 +660,11 @@
     },
     "nixpkgs-multiverse": {
       "locked": {
-        "lastModified": 1795889607,
-        "narHash": "sha256-eHaIQnBiD0dZEEw6VAnrLAjt7JqD6yBuoVRE4Xy47ak=",
+        "lastModified": 1795908769,
+        "narHash": "sha256-w6olscQPBLW5nL0sSXRNcMiJIbDQlFOnduqfweLy58Y=",
         "owner": "fzakaria",
         "repo": "nixpkgs-multiverse",
-        "rev": "736d772fda98f9eb4f57fdb76bdcaa0fd27186a3",
+        "rev": "9fc567f9c266f3bec4f567616acd945ce860daab",
         "type": "github"
       },
       "original": {
@@ -675,11 +675,11 @@
     },
     "nixpkgs-release": {
       "locked": {
-        "lastModified": 1795899813,
-        "narHash": "sha256-LBr9aYa5dQHXemIeb8VGGMo+JBQ0q2GwrgYK5rKlL4w=",
+        "lastModified": 1795941625,
+        "narHash": "sha256-7QLikaS1cgUcQZH5jCdRUerqz3QcRGeWBleuoLS8eNM=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "9d548d95aff6542984d342908f031940e334c8df",
+        "rev": "a76f2a356b0ba091c4358c74f26f75dd5529c60a",
         "type": "github"
       },
       "original": {
@@ -745,11 +745,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795900274,
-        "narHash": "sha256-0l9UCJx3ruC2+/aSp9ADUU3GW+J+MhL5kJ0KMZf0lN4=",
+        "lastModified": 1795958325,
+        "narHash": "sha256-EKEeyv4Vf2iaTdlp+tfXpNvcWSiFLO6SOzumkV2SWzQ=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "bc5ffc08d62ccfde521668a84bef350949936e7b",
+        "rev": "1bd4c8302efc2cf4527d1a4879b8172d5674f5d0",
         "type": "github"
       },
       "original": {
@@ -1065,11 +1065,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1788354043,
-        "narHash": "sha256-yJreOMCCoU4GH863vn7LbN6+g/QC8HOPQGsZ+QwcEQw=",
+        "lastModified": 1795958331,
+        "narHash": "sha256-7yI/eMYxfk0LQMWSAqm81sD/FMI1lJjQyMn5LZUuBV0=",
         "ref": "refs/heads/master",
-        "rev": "e5c32a565983062f7728d58b2579cca0c21b00ff",
-        "revCount": 24,
+        "rev": "02ed47a852ab9fe204957fe5db21cd4037e6653a",
+        "revCount": 25,
         "type": "git",
         "url": "https://git.gurkan.in/gurkan/slock-flexipatch.git"
       },

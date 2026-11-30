@@ -1,7 +1,7 @@
 { pkgs, ... }:
 {
   # System-wide config in /etc/tmux.conf, so machines without Home Manager
-  # (rocksteady) get the same setup as the laptops.
+  # (shredder) get the same setup as the laptops.
   programs.tmux = {
     enable = true;
     terminal = "screen-256color";

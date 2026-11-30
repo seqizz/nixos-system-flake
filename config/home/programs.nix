@@ -11,7 +11,7 @@ in
   programs = {
     git = {
       # enable/lfs.enable/package also set in nixos/packages.nix programs.git — needed
-      # there too since rocksteady runs no Home Manager and still needs git installed
+      # there too since shredder runs no Home Manager and still needs git installed
       enable = true;
       lfs.enable = true;
       package = pkgs.unstable.git;
