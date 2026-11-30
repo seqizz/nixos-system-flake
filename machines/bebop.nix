@@ -29,6 +29,31 @@ in
 
   system.stateVersion = "20.09";
 
+  virtualisation.incus.preseed.profiles = [
+    {
+      description = "My Incus profile";
+      devices = {
+        eth0 = {
+          "name" = "eth0";
+          "nictype" = "bridged";
+          "parent" = "incusbr0";
+          "type" = "nic";
+        };
+        host-mount = {
+          "path" = "/root/shared";
+          "source" = "/devel/containers/%n";
+          "type" = "disk";
+        };
+        root = {
+          "path" = "/";
+          "pool" = "default";
+          "type" = "disk";
+        };
+      };
+      name = "default";
+    }
+  ];
+
   # Only temporarily a work laptop, so the work environment lives in a
   # specialisation instead of the base system. See config/nixos/work-profile.nix
   # and `sysman work on|off` for the runtime switch.

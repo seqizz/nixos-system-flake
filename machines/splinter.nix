@@ -38,6 +38,38 @@ in
 
   system.stateVersion = "24.05";
 
+  virtualisation.incus.preseed = {
+    profiles = [
+      {
+        description = "My Incus profile";
+        devices = {
+          eth0 = {
+            "name" = "eth0";
+            "nictype" = "bridged";
+            "parent" = "incusbr0";
+            "type" = "nic";
+          };
+          root = {
+            "path" = "/";
+            "pool" = "btrfs-host";
+            "type" = "disk";
+          };
+        };
+        name = "default";
+      }
+    ];
+    storage_pools = [
+      {
+        name = "btrfs-host";
+        driver = "btrfs";
+        description = "Incus btrfs pool on host fs";
+        config = {
+          source = "/var/lib/incus/storage-pools/btrfs-host";
+        };
+      }
+    ];
+  };
+
   boot = {
     loader = {
       systemd-boot = {
