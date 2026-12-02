@@ -11,5 +11,5 @@ user_pref("font.size.monospace.x-western", 22);
 user_pref("mail.uifontsize", 17);
 user_pref("mail.close_message_window.on_delete", true);
 user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
-user_pref("app.donation.eoy.version.viewed", "999");
+user_pref("mail.inappnotifications.donation_enabled", false);
 user_pref("intl.date_time.pattern_override.time_short", "HH:mm");

@@ -11,6 +11,8 @@
 # branch limits the pick to one major driver branch (empty = any). splinter
 # stays on 595: 620.70.06 left it on a black screen, and the 595 betas are
 # too old to build against current kernels.
+set -euo pipefail
+
 case "$HOSTNAME" in
   splinter)
     lookup_params='osID=12&psid=129&pfid=1008&languageCode=1033&beta=0&isWHQL=0&dltype=-1&dch=0&upCRD=null&qnf=null&ctk=null&sort1=1&numberOfResults=20'
@@ -73,7 +75,7 @@ run_hash=$(to_sri "$(nix-prefetch-url \
 open_hash=$(to_sri "$(nix-prefetch-url --unpack --name source \
   "https://github.com/NVIDIA/open-gpu-kernel-modules/archive/$latest.tar.gz")")
 settings_hash=$(to_sri "$(nix-prefetch-url --unpack --name source \
-  "https://github.com/NVIDIA/nvidia-settings/archive/$latest.tar.gz")")
+  "https://download.nvidia.com/XFree86/nvidia-settings/nvidia-settings-$latest.tar.bz2")")
 
 # Write through a temp file next to the target so a failed jq run never
 # leaves a truncated pin file behind.
