@@ -29,7 +29,7 @@ final.python3Packages.callPackage ({
     propagatedBuildInputs = [
       filelock
       jc
-      pkgs.xorg.xrandr
+      pkgs.xrandr
       final.pyedid  # from grafts/_dormant/pyedid.nix
       pyyaml
       typing-extensions

@@ -101,16 +101,9 @@ in
           rofi-calc
         ];
       };
-      pass = {
-        enable = true;
-        extraConfig = ''
-          USERNAME_field='login'
-          help_color='#4872FF'
-        '';
-      };
-      font = "FiraCode Nerd Font 14";
       theme = "glue_pro_blue";
-      extraConfig = {
+      settings = {
+        font = "FiraCode Nerd Font 14";
         matching = "regex";
         max-history-size = 500;
         kb-clear-line = "Control+a";

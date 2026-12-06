@@ -48,9 +48,7 @@ in
 
   services = {
     envfs.enable = true;
-    journald.extraConfig = ''
-      SystemMaxUse=1G
-    '';
+    journald.settings.Journal.SystemMaxUse = "1G";
   };
 
   nix = {
@@ -73,7 +71,6 @@ in
     };
     package = pkgs.lix;
     extraOptions = ''
-      experimental-features = nix-command flakes
       access-tokens = github.com=${secrets.githubRateLimitAccessToken}
       trusted-users = root gurkan
     '';

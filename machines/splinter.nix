@@ -80,7 +80,6 @@ in
       efi.canTouchEfiVariables = true;
     };
     initrd = {
-      systemd.enable = true;
       availableKernelModules = [
         "ahci"
         "battery"
@@ -95,7 +94,6 @@ in
       ];
       luks.devices = {
         crypted = {
-          preLVM = true;
           allowDiscards = true;
           bypassWorkqueues = true;
           device = "/dev/disk/by-partlabel/disk-main-luks";
@@ -213,7 +211,9 @@ in
     settings.Manager = {
       DefaultTimeoutStopSec = "10s";
     };
-    user.extraConfig = "DefaultTimeoutStopSec=10s";
+    user.settings.Manager = {
+      DefaultTimeoutStopSec = "10s";
+    };
   };
   # nix and nix-prefetch-url come from PATH on purpose, the host's own nix is
   # the one that matches the running daemon (same reasoning as sysman).

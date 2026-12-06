@@ -87,7 +87,6 @@ in
 
     # Rest is sorted
     # Commented ones are either not needed or reminder for single-use
-    adbfs-rootless
     alacritty
     alttab
     appimage-run
@@ -118,7 +117,6 @@ in
     hunspellDicts.en_US
     imagemagick
     inotify-tools
-    jmtpfs # mount MTP devices easily
     kdePackages.ark
     kdePackages.ffmpegthumbs
     libnotify
@@ -171,11 +169,11 @@ in
     xclip
     xcolor # color picker
     xdotool
-    xorg.xdpyinfo
-    xorg.xev
-    xorg.xkill
-    xorg.xmodmap
-    xorg.xwininfo
+    xdpyinfo
+    xev
+    xkill
+    xmodmap
+    xwininfo
     xournalpp # annotate pdfs
     xsel
     yamlfix

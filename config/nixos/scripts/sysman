@@ -346,6 +346,14 @@ def cmd_up(cfg, args):
         rebuild.append('--sudo')
     run(rebuild)
 
+    if args.no_switch:
+        # The running system stays as it is, in whichever profile is live;
+        # the new generation takes over at the next boot.
+        say(
+            'new generation is the boot default, running system left untouched'
+        )
+        return 0
+
     # nixos-rebuild knows only the parent system, so the profile that is live
     # has to be picked from the new generation here to stay in it.
     wanted = PRIVATE
@@ -566,6 +574,11 @@ def build_parser(cfg):
         '--no-update',
         action='store_true',
         help='rebuild without updating flake inputs',
+    )
+    up.add_argument(
+        '--no-switch',
+        action='store_true',
+        help='set the new generation as boot default without activating it',
     )
     up.set_defaults(handler=cmd_up)
 

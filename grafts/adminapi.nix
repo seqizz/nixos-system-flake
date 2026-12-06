@@ -13,7 +13,18 @@ final.python3Packages.callPackage ({
   }:
     buildPythonPackage rec {
       pname = "adminapi";
-      version = "4.26.0";
+      # Upstream declares the version as dynamic (hatch reads __version__), so
+      # take it from the same file. That keeps the derivation in step with the
+      # built METADATA, which pythonMetadataCheckPhase compares against.
+      version = let
+        initFile = "${src}/packages/adminapi/adminapi/__init__.py";
+        matches = lib.filter (m: m != null) (
+          map (builtins.match ''__version__ = "([^"]+)"'') (lib.splitString "\n" (builtins.readFile initFile))
+        );
+      in
+        if matches == []
+        then throw "adminapi: no __version__ line in ${initFile}"
+        else lib.head (lib.head matches);
       pyproject = true;
 
       src = inputs.serveradmin-src;

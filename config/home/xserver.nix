@@ -116,13 +116,14 @@ in
       # Trigger loose with reset switch
       ${pkgs.loose}/bin/loose rotate -r -i -v > ~/.Xlog-initial-loose.log 2>&1
       # Disable DPMS by default
-      ${pkgs.xorg.xset}/bin/xset -dpms
+      ${pkgs.xset}/bin/xset -dpms
       # Disable screensaver by default
-      ${pkgs.xorg.xset}/bin/xset s off
+      ${pkgs.xset}/bin/xset s off
     '';
   };
 
   home.pointerCursor = {
+    enable = true;
     x11.enable = true;
     package = pkgs.capitaine-cursors;
     name = "capitaine-cursors";

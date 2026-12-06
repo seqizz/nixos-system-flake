@@ -69,7 +69,6 @@ in
       efi.canTouchEfiVariables = true;
     };
     initrd = {
-      systemd.enable = true;
       availableKernelModules = [
         "ahci"
         "battery"
@@ -82,7 +81,6 @@ in
       ];
       luks.devices = {
         root = {
-          preLVM = true;
           device = "/dev/nvme0n1p2";
           allowDiscards = true;
         };

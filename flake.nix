@@ -2,19 +2,19 @@
   description = "mysystemflake 🕺";
 
   inputs = {
-    nixpkgs.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst";
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
     nixpkgs-unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
     # Head of the release branch, ahead of the Hydra-gated channel above.
     # Source of security fixes that have not reached the channel (pkgs.release).
-    nixpkgs-release.url = "github:NixOS/nixpkgs/release-26.05";
+    nixpkgs-release.url = "github:NixOS/nixpkgs/release-26.11";
     # Historical nixpkgs revisions for frozen grafts (grafts/<name>@<ref>.nix).
     # Declares no inputs of its own (revisions are fetched lazily), so nothing to follow.
     nixpkgs-multiverse.url = "github:fzakaria/nixpkgs-multiverse";
-    # nixpkgs-previous.url = "github:nixos/nixpkgs/nixos-25.11";
+    # nixpkgs-previous.url = "github:nixos/nixpkgs/nixos-26.05";
     disko.url = "github:nix-community/disko";
     disko.inputs.nixpkgs.follows = "nixpkgs";
 
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     nur.url = "github:nix-community/NUR";
     nur.inputs.nixpkgs.follows = "nixpkgs";
@@ -28,7 +28,7 @@
     };
 
     simple-nixos-mailserver = {
-      url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-26.05";
+      url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

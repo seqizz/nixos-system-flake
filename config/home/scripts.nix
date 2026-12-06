@@ -17,10 +17,10 @@ let
   procps = pkgs.procps;
   sed = pkgs.gnused;
   slock = pkgs.slock;
-  xinput = pkgs.xorg.xinput;
-  xrandr = pkgs.xorg.xrandr;
+  xinput = pkgs.xinput;
+  xrandr = pkgs.xrandr;
   xclip = pkgs.xclip;
-  xset = pkgs.xorg.xset;
+  xset = pkgs.xset;
   networkmanager = pkgs.networkmanager;
   systemd = pkgs.systemd;
   util-linux = pkgs.util-linux;

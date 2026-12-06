@@ -17,8 +17,8 @@ let
   procps = pkgs.procps;
   sed = pkgs.gnused;
   slock = pkgs.slock;
-  xinput = pkgs.xorg.xinput;
-  xrandr = pkgs.xorg.xrandr;
+  xinput = pkgs.xinput;
+  xrandr = pkgs.xrandr;
 in
 {
   environment.systemPackages = with pkgs; [

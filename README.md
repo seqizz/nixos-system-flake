@@ -105,7 +105,9 @@ sysman work on   # activate work, reload NM, restart resolved, reapply link DNS 
 sysman work off  # back to private, same cleanup
 
 # Day to day management, all machines (config/nixos/scripts/sysman):
-sysman up [--no-update]  # update inputs, rebuild, activate; stays in the live profile
+sysman up [--no-update] [--no-switch]
+                         # update inputs, rebuild, activate; stays in the live profile
+                         # --no-switch: boot entry only, running system untouched
 sysman status            # live profile, booted/running/default system, generations, failed units
 sysman diff [OLD [NEW]]  # nvd diff, by default the previous generation against the newest
 sysman clean             # drop old generations, collect garbage, optimise the store

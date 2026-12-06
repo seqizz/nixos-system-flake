@@ -13,10 +13,7 @@
   hardware = {
     bluetooth.enable = true;
     v4l2loopback.enable = true;
-    logitech.wireless = {
-      enable = true;
-      enableGraphical = false;
-    };
+    logitech.wireless.enable = true;
     keyboard.qmk.enable = true;
     i2c.enable = true;
     xone.enable = true;

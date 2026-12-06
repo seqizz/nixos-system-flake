@@ -1,21 +1,6 @@
-{ pkgs, lib, ... }:
+{ pkgs, ... }:
 let
   secrets = import ./secrets.nix { pkgs = pkgs; };
-
-  # GHORG_TOKEN_CMD landed in ghorg 1.11.12; the stable channel is still behind,
-  # so the token command below only works against unstable. Self-expiring per
-  # the convention used by the version-pinning grafts: once stable catches up
-  # the pin becomes a pointless second ghorg in the closure, so make it say so.
-  tokenCmdVersion = "1.11.12";
-  stableHasTokenCmd = lib.versionAtLeast pkgs.ghorg.version tokenCmdVersion;
-
-  ghorg =
-    lib.warnIf stableHasTokenCmd
-      ''
-        ghorg >= ${tokenCmdVersion} is now in stable nixpkgs, the pkgs.unstable
-        pin in config/home/ghorg.nix can be dropped.
-      ''
-      (if stableHasTokenCmd then pkgs.ghorg else pkgs.unstable.ghorg);
 
   # ghorg runs GHORG_TOKEN_CMD and takes its stdout as the token, so no token
   # has to live in conf.yaml (a store symlink, world-readable) or in the
@@ -55,7 +40,7 @@ let
 in
 {
   home.packages = [
-    ghorg # Clone whole organizations from git remotes
+    pkgs.ghorg # Clone whole organizations from git remotes
     ghorg-glab-token
   ];
 
