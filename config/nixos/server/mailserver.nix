@@ -2,7 +2,8 @@
   config,
   pkgs,
   ...
-}: let
+}:
+let
   secrets = import ../secrets.nix;
 
   # Own runtime dir instead of /run/rspamd: that one is rspamd's
@@ -13,7 +14,10 @@
 
   greylistToggle = pkgs.writeShellApplication {
     name = "mail-greylist-off";
-    runtimeInputs = [pkgs.systemd pkgs.coreutils];
+    runtimeInputs = [
+      pkgs.systemd
+      pkgs.coreutils
+    ];
     text = ''
       duration="''${1:-5m}"
       token="$(date +%s%N)"
@@ -55,7 +59,10 @@
 
   greylistOn = pkgs.writeShellApplication {
     name = "mail-greylist-on";
-    runtimeInputs = [pkgs.systemd pkgs.coreutils];
+    runtimeInputs = [
+      pkgs.systemd
+      pkgs.coreutils
+    ];
     text = ''
       if [ ! -e "${toggleConf}" ]; then
         echo "Rspamd greylisting already enabled"
@@ -75,7 +82,10 @@
 
   greylistStatus = pkgs.writeShellApplication {
     name = "mail-greylist-status";
-    runtimeInputs = [pkgs.systemd pkgs.coreutils];
+    runtimeInputs = [
+      pkgs.systemd
+      pkgs.coreutils
+    ];
     text = ''
       if [ -e "${toggleConf}" ]; then
         echo "greylisting: DISABLED"
@@ -85,8 +95,13 @@
       fi
     '';
   };
-in {
-  environment.systemPackages = [greylistToggle greylistOn greylistStatus];
+in
+{
+  environment.systemPackages = [
+    greylistToggle
+    greylistOn
+    greylistStatus
+  ];
 
   # Mutable emergency override, normally absent. Disabling greylisting does
   # not release already-greylisted mail, it only stops the next retry from
@@ -101,18 +116,21 @@ in {
 
   # My hosting company somehow got "abuse" mail because of this?
   services.rspamd.locals."rbl.conf".text = ''
-  rbls {
-    nixspam {
-        enabled = false;
+    rbls {
+      nixspam {
+          enabled = false;
+      }
     }
-  }
   '';
 
   mailserver = {
     enable = true;
     stateVersion = 5;
     fqdn = "mail.gurkan.in";
-    domains = ["gurkan.in" "siktir.in"];
+    domains = [
+      "gurkan.in"
+      "siktir.in"
+    ];
     storage.path = "/shared/mail";
     dkim.keyDirectory = "/shared/.mail_dkim_keys";
     dkim.domains = {
@@ -121,17 +139,16 @@ in {
     };
     x509.useACMEHost = "gurkan.in";
     accounts = secrets.mailAccounts;
-    enableImap = true;
-    enablePop3 = false;
-    enableImapSsl = true;
-    enablePop3Ssl = false;
-    enableManageSieve = true;
+    listeners.imap.enable = true;
+    listeners.pop3.enable = false;
+    listeners.imaps.enable = true;
+    listeners.pop3s.enable = false;
+    listeners.manageSieve.enable = true;
     virusScanning = false;
-    localDnsResolver = false;
     # Just reject those spoofers of known domains, will increase the list later
     # XXX: this is migrated to rspamd, should be automatic, wipe later if spam-wise ok
     # policydSPFExtraConfig = ''
-      # Reject_Not_Pass_Domains = live.com,aol.com,hotmail.com,gmail.com,yahoo.com
+    # Reject_Not_Pass_Domains = live.com,aol.com,hotmail.com,gmail.com,yahoo.com
     # '';
     rejectRecipients = secrets.mailRejectRecipients;
     mailboxes = {
