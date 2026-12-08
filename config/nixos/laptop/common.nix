@@ -20,6 +20,7 @@ in
     ./fonts.nix
     ./hardware.nix
     ./iphone.nix
+    ./netman.nix
     ./networking.nix
     ./packages.nix
     ./printing.nix

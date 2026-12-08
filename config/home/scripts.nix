@@ -21,10 +21,6 @@ let
   xrandr = pkgs.xrandr;
   xclip = pkgs.xclip;
   xset = pkgs.xset;
-  networkmanager = pkgs.networkmanager;
-  systemd = pkgs.systemd;
-  util-linux = pkgs.util-linux;
-  knot-dns = pkgs.knot-dns;
 in
 {
   auto-rotate = (
@@ -61,12 +57,6 @@ in
     writeSubbedBin {
       name = "update-song";
       src = ./scripts/update-song;
-    }
-  );
-  vpn-toggle = (
-    writeSubbedBin {
-      name = "vpn-toggle";
-      src = ./scripts/vpn-toggle;
     }
   );
   psitool-script = (
@@ -123,41 +113,6 @@ in
       name = "firefox-tempprofile";
       src = ./scripts/firefox-tempprofile;
       inherit bash coreutils;
-    }
-  );
-  dnsmagic-pause = (
-    writeSubbedBin {
-      name = "dnsmagic-pause";
-      src = ./config_files/dnsmagic-pause;
-      inherit
-        bash
-        coreutils
-        networkmanager
-        systemd
-        util-linux
-        knot-dns
-        ;
-    }
-  );
-  dnsmagic-resume = (
-    writeSubbedBin {
-      name = "dnsmagic-resume";
-      src = ./config_files/dnsmagic-resume;
-      inherit
-        bash
-        coreutils
-        networkmanager
-        systemd
-        util-linux
-        knot-dns
-        ;
-    }
-  );
-  dnsmagic-check = (
-    writeSubbedBin {
-      name = "dnsmagic-check";
-      src = ./config_files/dnsmagic-check;
-      inherit bash networkmanager;
     }
   );
 }

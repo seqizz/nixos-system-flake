@@ -11,7 +11,24 @@
   ];
 
   hardware = {
-    bluetooth.enable = true;
+    bluetooth = {
+      enable = true;
+      settings = {
+        General = {
+          # Xbox controllers re-pair without a PIN after they were bonded to
+          # another host, bluez rejects that unless told to accept it
+          JustWorksRepairing = "always";
+          FastConnectable = true;
+        };
+        # Xbox controllers on BLE firmware drop the link when the host
+        # negotiates the slow default connection interval
+        LE = {
+          MinConnectionInterval = 7;
+          MaxConnectionInterval = 9;
+          ConnectionLatency = 0;
+        };
+      };
+    };
     v4l2loopback.enable = true;
     logitech.wireless.enable = true;
     keyboard.qmk.enable = true;
