@@ -27,19 +27,20 @@
 #   support and that goal conflict; use a manual "portal mode" instead.
 #
 # Manual escape hatch:
-#   netman pause [MINUTES]
+#   petctl net dns dhcp [MINUTES]
 #     -> DHCP DNS everywhere, dnscrypt stopped; ends by itself (default 15min)
 #
-#   netman pause --sticky
-#     -> the same, until `netman resume` or a reboot
+#   petctl net dns dhcp --sticky
+#     -> the same, until `petctl net dns auto` or a reboot
 #
-#   netman resume
+#   petctl net dns auto
 #     -> normal policy resumes at once
 #
 # Notes:
-# - The policy itself lives in config/nixos/scripts/netman, packaged and hooked
-#   into the NetworkManager dispatcher by netman.nix. This file sets up the
-#   services the policy steers. `netman status` shows the live state.
+# - The policy itself lives in petctl (the petctl-src flake input), whose
+#   NixOS module hooks it into the NetworkManager dispatcher; petctl.nix turns
+#   that on. This file sets up the services the policy steers.
+#   `petctl net status` shows the live state.
 # - Every resolver switch flushes resolved's cache. That cache is global rather
 #   than per-link, so without the flush a name only the home pi-hole knows stays
 #   NXDOMAIN for the full negative TTL after arriving home, and names blocked by
@@ -47,9 +48,9 @@
 # - NetworkManager connectivity checking must be enabled for this to work.
 # - Replace the connectivity URI with your own endpoint if you dislike
 #   using the GNOME one.
-# - dnscrypt-proxy lifecycle is owned by netman (not autostarted by
+# - dnscrypt-proxy lifecycle is owned by petctl (not autostarted by
 #   systemd). It is only started when NM reports FULL connectivity on a
-#   non-home network and the policy is not paused. Captive portals would
+#   non-home network and DHCP DNS is not forced. Captive portals would
 #   otherwise poison its internal state by blocking upstream resolvers.
 
 {
@@ -81,7 +82,7 @@
     timeout = 5;
   };
 
-  # netman owns the service lifecycle (start on FULL non-home, stop otherwise).
+  # petctl owns the service lifecycle (start on FULL non-home, stop otherwise).
   # Prevents the proxy from thrashing/poisoning state during captive portal phase.
   systemd.services.dnscrypt-proxy.wantedBy = lib.mkForce [ ];
 

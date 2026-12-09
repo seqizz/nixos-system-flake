@@ -216,7 +216,7 @@ in
     };
   };
   # nix and nix-prefetch-url come from PATH on purpose, the host's own nix is
-  # the one that matches the running daemon (same reasoning as sysman).
+  # the one that matches the running daemon (same reasoning as petctl).
   environment.systemPackages = [
     (pkgs.writeShellApplication {
       name = "nvidia-update";

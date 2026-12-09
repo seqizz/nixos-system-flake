@@ -7,9 +7,8 @@
 # and ignores this module entirely.
 #
 # Switching is runtime-only: the specialisation is built as part of every
-# generation and already lives in the store, so `sysman work on|off` costs no
-# rebuild and no reboot (see sysman.nix and scripts/sysman). A boot entry is
-# generated as well.
+# generation and already lives in the store, so `petctl work on|off` costs no
+# rebuild and no reboot (see petctl.nix). A boot entry is generated as well.
 {
   config,
   lib,
@@ -28,7 +27,7 @@ in
       environment.etc."nixos-profile".text = lib.mkForce "work\n";
     };
 
-    # Runtime marker read by sysman and by awesome. Probing for one of the
+    # Runtime marker read by petctl and by awesome. Probing for one of the
     # files the work profile happens to install would work too, but this says
     # what it means. The child overrides it above.
     environment.etc."nixos-profile".text = "private\n";

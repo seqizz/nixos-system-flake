@@ -15,10 +15,10 @@ in
     ./gitconfig.nix
     ./neovim.nix
     ./packages.nix
+    ./petctl.nix
     ./profiles.nix
     ./scripts.nix
     ./sheldon.nix
-    ./sysman.nix
     ./syncthing.nix
     ./tmux.nix
     ./users.nix

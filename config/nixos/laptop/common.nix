@@ -20,9 +20,9 @@ in
     ./fonts.nix
     ./hardware.nix
     ./iphone.nix
-    ./netman.nix
     ./networking.nix
     ./packages.nix
+    ./petctl.nix
     ./printing.nix
     ./services.nix
     ../snapper.nix # Called from common dir, maybe one day again..
