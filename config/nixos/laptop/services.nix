@@ -50,6 +50,8 @@
         ''ACTION=="add|change", KERNEL=="nvme[0-9]n[0-9]", ATTR{queue/scheduler}="mq-deadline"''
         # autosuspend USB devices
         ''ACTION=="add", SUBSYSTEM=="usb", TEST=="power/control", ATTR{power/control}="auto"''
+        # Logitech unifying receivers stay awake, remote wakeup delays the first pointer motion
+        ''ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="046d", ATTR{idProduct}=="c52b|c534", ATTR{power/control}="on"''
         # autosuspend PCI devices
         ''ACTION=="add", SUBSYSTEM=="pci", TEST=="power/control", ATTR{power/control}="auto"''
         # disable Ethernet Wake-on-LAN
