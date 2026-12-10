@@ -27,6 +27,7 @@ in
     ./services.nix
     ../snapper.nix # Called from common dir, maybe one day again..
     ./sound.nix
+    ./stutter.nix
     ./virt.nix
     ./wgconfig.nix
     ./xserver.nix
