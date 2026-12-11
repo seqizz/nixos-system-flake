@@ -122,11 +122,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    stutter-src = {
-      url = "git+ssh://gitea@git.gurkan.in/gurkan/stutter.git";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     yidlehook-src = {
       url = "git+https://git.gurkan.in/gurkan/yidlehook.git";
       flake = false;
