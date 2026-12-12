@@ -12,6 +12,7 @@ in
   imports = [
     # ./overlays.nix
     ./aliases.nix
+    ./atuin.nix
     ./gitconfig.nix
     ./neovim.nix
     ./packages.nix

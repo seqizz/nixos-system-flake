@@ -10,6 +10,8 @@
 
     ./acme.nix
     ./anubis.nix
+    ./atuin.nix
+    ./b2-sync.nix
     ./bind.nix
     ./bots/kufur-bot.nix
     ./bots/timezone-bot.nix
