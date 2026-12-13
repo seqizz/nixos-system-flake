@@ -2,6 +2,7 @@
 {
   imports = [
     ./files.nix
+    ./gel.nix
     ./ghorg.nix
     ./inno.nix
     ./packages.nix

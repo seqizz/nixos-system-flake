@@ -24,12 +24,19 @@ in
       # ignoreRevsFile = ":(optional).git-blame-ignore-revs";
       # };
       includes = [
+        # Work identity for every repository whose remote is the company
+        # GitLab, wherever it is checked out; linked worktrees share the
+        # remotes of their repository. One condition per URL form.
         {
-          condition = "gitdir:devel/ig/**";
+          condition = "hasconfig:remote.*.url:git@${secrets.ghorgGitlabHost}:*/**";
           path = gitConfigInnoPath;
         }
         {
-          condition = "gitdir:devel/puppet/**";
+          condition = "hasconfig:remote.*.url:ssh://git@${secrets.ghorgGitlabHost}/**";
+          path = gitConfigInnoPath;
+        }
+        {
+          condition = "hasconfig:remote.*.url:https://${secrets.ghorgGitlabHost}/**";
           path = gitConfigInnoPath;
         }
         {
