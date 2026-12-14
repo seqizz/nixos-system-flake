@@ -495,11 +495,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796910141,
-        "narHash": "sha256-6lxM+Twbv0zji1LjU75Es1NRgn3i/1exJvSGHlXRMF0=",
+        "lastModified": 1797188619,
+        "narHash": "sha256-o0s+0kmlLOTTLUH6Bp4uxZnOuW6ctZIIexq62dUJMD4=",
         "ref": "refs/heads/master",
-        "rev": "02a9ee1145aaea1ea12d82fc9193dfd13c6a4d95",
-        "revCount": 47,
+        "rev": "d12f80e2057781b9ac0c81471ca98da00a533b11",
+        "revCount": 49,
         "type": "git",
         "url": "https://git.gurkan.in/gurkan/llm-custody.git"
       },
@@ -652,11 +652,11 @@
     },
     "nixpkgs-release": {
       "locked": {
-        "lastModified": 1797181655,
-        "narHash": "sha256-OpCpN6QZcV5rDwh1HqDUFmg93gdjCbbLtR+SJzgRSdQ=",
+        "lastModified": 1797188529,
+        "narHash": "sha256-wpqi2cabR7gMTThMfiJwBV/vmxgaBG09FYzqpZzGGBU=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "40a717f40947982511d714a46256e347855fea82",
+        "rev": "98fedb870818ccb44608846a77890334565c1df1",
         "type": "github"
       },
       "original": {
@@ -722,11 +722,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797180999,
-        "narHash": "sha256-k42xJ4LBp7+aOsPVSGrAKtN5dZgSaigaOYkFrSIihyM=",
+        "lastModified": 1797188948,
+        "narHash": "sha256-soZOuqpYtxoYBXUOI92rruNssJ4fsWTRtq/DPGEDVnw=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "2dc16e61486941c5ed9b03036e23218166cae8f8",
+        "rev": "2d5b5a56a75495adaa9c1bfaf0b3e1671d65ecd9",
         "type": "github"
       },
       "original": {
