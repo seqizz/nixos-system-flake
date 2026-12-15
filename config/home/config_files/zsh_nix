@@ -1,6 +1,8 @@
 # gel has to run as a function to change the directory of this shell, the
 # function file is installed next to its completion
 autoload -Uz gel
+# zsh expands aliases before completion, so g completes like gel
+alias g=gel
 
 # Check if SSH_AUTH_SOCK is set
 if [[ -z $SSH_AUTH_SOCK ]]; then

@@ -1,7 +1,7 @@
 { inputs, ... }:
 let
   # Parent of the two trees, and of the clones that predate them.
-  devel = "/devel";
+  develFolder = "/devel";
 in
 {
   imports = [ inputs.gel-src.homeManagerModules.default ];
@@ -10,13 +10,13 @@ in
   programs.gel = {
     enable = true;
     settings = {
-      repos = "${devel}/repos";
-      worktrees = "${devel}/worktrees";
+      repos = "${develFolder}/repos";
+      worktrees = "${develFolder}/worktrees";
       # The system package of config/nixos/scripts.nix, so gel and the git
       # aliases agree on the default branch.
       default_branch_command = "git-default-branch";
       migrate = {
-        root = devel;
+        root = develFolder;
         # The Go workspace and the directories shared into containers.
         exclude = [
           "go"
