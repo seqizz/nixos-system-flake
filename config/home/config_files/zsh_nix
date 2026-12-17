@@ -4,6 +4,63 @@ autoload -Uz gel
 # zsh expands aliases before completion, so g completes like gel
 alias g=gel
 
+# Redirect some stuff to gel if we are in a compatible repo, otherwise fallback to git
+git() {
+    # git subcommand and the gel command that takes over
+    local -A gel_for=(
+        new fork
+        reclean rm
+        cleanmerged clean
+        mr mr
+        pr pr
+        getlast 'sync --discard'
+        recents 'ls -a -t'
+    )
+    if (( $# )) && [[ -n ${gel_for[$1]} ]] && (( $+commands[gel] )); then
+        # git reports the physical path, the form gel prints its roots in
+        local top=$(command git rev-parse --show-toplevel 2>/dev/null)
+        local key root where=
+        for key in repos worktrees; do
+            root=$(command gel config $key 2>/dev/null)
+            if [[ -n $top && -n $root && $top == "$root"/* ]]; then
+                where=$key
+                break
+            fi
+        done
+        if [[ -n $where ]]; then
+            local sub=$1
+            case $sub in
+                reclean)
+                    # Only a worktree can be removed, a branch in the main
+                    # checkout is left to the alias
+                    if [[ $where == worktrees ]]; then
+                        gel rm
+                        return
+                    fi
+                    ;;
+                mr|pr)
+                    # gel takes the number alone and fetches from origin, so
+                    # "git mr origin 12" and "git mr 12" both end up there
+                    if (( $# == 2 )); then
+                        gel $sub $2
+                        return
+                    elif (( $# == 3 )) && [[ $2 == origin ]]; then
+                        gel $sub $3
+                        return
+                    fi
+                    ;;
+                *)
+                    shift
+                    # A gel command can carry flags of its own, hence the split
+                    gel ${=gel_for[$sub]} "$@"
+                    return
+                    ;;
+            esac
+        fi
+    fi
+    command git "$@"
+}
+
 # Check if SSH_AUTH_SOCK is set
 if [[ -z $SSH_AUTH_SOCK ]]; then
   echo "SSH_AUTH_SOCK is not set?"
