@@ -36,6 +36,9 @@ in
 
       "greenclip.toml".source = ./config_files/greenclip.toml;
 
+      # Read by ghorg-personal-token (config/home/ghorg.nix)
+      "ghorg/personal-token".text = secrets.ghorgPersonalToken;
+
       "tig/config".source = ./config_files/tig;
 
       "flameshot/flameshot.ini".source = ./config_files/flameshot.ini;
