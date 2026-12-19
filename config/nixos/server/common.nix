@@ -17,6 +17,7 @@
     ./bots/timezone-bot.nix
     ./comment-engine.nix
     ./forgejo.nix
+    ./forgejo-runner.nix
     ./gotosocial.nix
     ./logrotate.nix
     ./mailserver.nix
